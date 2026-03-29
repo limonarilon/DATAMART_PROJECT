@@ -1,0 +1,25 @@
+1. Estructura del dataset:
+    - número de filas
+    - número de columnas
+    - Tipos de datos
+2. Calidad de datos:
+    Columna       | Problema
+    --------------|----------------------
+    CustomerID    | muchos nulos
+    Description   | algunos nulos
+    Quantity      | valores negativos
+    UnitPrice     | valores cero
+3. Problemas detectados:
+    - Valores nulos en columnas críticas
+    - Registros con cantidades negativas (devoluciones)
+    - Precios inválidos (0)
+    - Registros incompletos
+4. Implicacncias: 
+    - Los valores nulos en CustomerID impiden análisis de clientes
+    - Las cantidades negativas distorsionan métricas de ventas
+    - Los precios cero afectan cálculos de ingresos
+5. Decisiones (antes del ETL):
+    - Eliminar registros con CustomerID nulo
+    - Filtrar Quantity > 0
+    - Filtrar UnitPrice > 0
+    - Eliminar duplicados
